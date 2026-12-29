@@ -21,7 +21,7 @@ int sqrt_helper(int n, int i)
  * _sqrt_recursion - returns the natural square root of a number
  * @n: the number
  *
- * Return: the natural square root of n, or -1 if it does not have one
+ * Return: the natural square root of n, or -1 if there is none
  */
 int _sqrt_recursion(int n)
 {
