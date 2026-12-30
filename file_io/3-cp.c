@@ -14,7 +14,7 @@
  */
 void print_fail(int code, const char *what, const char *name)
 {
-	dprintf(2, "Error: Can't %s %s\n", what, name);
+	dprintf(STDERR_FILENO, "Error: Can't %s %s\n", what, name);
 	exit(code);
 }
 
@@ -28,7 +28,7 @@ void close_fd(int fd)
 {
 	if (close(fd) == -1)
 	{
-		dprintf(2, "Error: Can't close fd %d\n", fd);
+		dprintf(STDERR_FILENO, "Error: Can't close fd %d\n", fd);
 		exit(100);
 	}
 }
@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
 
 	if (argc != 3)
 	{
-		dprintf(2, "Usage: cp file_from file_to\n");
+		dprintf(STDERR_FILENO, "Usage: cp file_from file_to\n");
 		exit(97);
 	}
 	fd_from = open(argv[1], O_RDONLY);
